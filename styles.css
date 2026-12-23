@@ -1,0 +1,234 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root{
+    --primary-bg-color: linear-gradient(#f8f9f9, #3fc5ee);
+    --secondary-bg-color: #ebfffc;
+    --primary-text-color: black;
+    --secondary-text-color: #4a4a4a;
+    --error-color: #b3261e;
+}
+.dark-theme{
+    --primary-bg-color: linear-gradient(#595b5b, #101010);
+    --secondary-bg-color: #474c4b;
+    --primary-text-color: white;
+    --secondary-text-color: #e6e6e6;
+    --error-color: #ffb4ab;
+}
+
+body{
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    background-image: var(--primary-bg-color);
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    background-size: cover;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--primary-text-color);
+    min-height: 100vh;
+    padding: 24px 16px;
+}
+
+.card{
+    width: 100%;
+    max-width: 480px;
+    padding: 28px 24px;
+    border-radius: 20px;
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.25), rgba(255, 255, 255, 0.05));
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+    text-align: center;
+}
+
+.search{
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.search input{
+    flex: 1;
+    min-width: 0;
+    border: 0;
+    outline: 0;
+    background: var(--secondary-bg-color);
+    height: 50px;
+    color: var(--primary-text-color);
+    border-radius: 20px;
+    padding: 0 18px;
+    font-size: 18px;
+}
+
+.search input::placeholder{
+    color: var(--secondary-text-color);
+}
+
+.search button{
+    flex: none;
+    border: 0;
+    outline: 0;
+    background: var(--secondary-bg-color);
+    border-radius: 50%;
+    width: 50px;
+    height: 50px;
+    cursor: pointer;
+    font-size: 22px;
+    display: grid;
+    place-items: center;
+}
+
+.search input:focus-visible,
+.search button:focus-visible{
+    box-shadow: 0 0 0 3px #1a73e8;
+}
+
+.search button:disabled,
+.search input:disabled{
+    opacity: 0.6;
+    cursor: wait;
+}
+
+.search button img{
+    width: 28px;
+}
+
+.status{
+    margin-top: 24px;
+    color: var(--secondary-text-color);
+}
+
+.status.error{
+    color: var(--error-color);
+    font-weight: 600;
+}
+
+.weather{
+    margin-top: 20px;
+}
+
+h1{
+    font-size: 4rem;
+    font-weight: 500;
+}
+
+h2{
+    font-size: 1.6rem;
+    font-weight: 400;
+    margin-top: 6px;
+}
+
+.weather-icon{
+    width: 150px;
+    max-width: 50%;
+}
+
+.condition{
+    font-size: 1.2rem;
+}
+
+.coords, .feels{
+    color: var(--secondary-text-color);
+    margin-top: 4px;
+}
+
+.details{
+    margin-top: 32px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-around;
+    gap: 16px;
+}
+
+.details .col{
+    display: flex;
+    align-items: center;
+    text-align: left;
+}
+
+.details .col img{
+    margin-right: 12px;
+    height: 34px;
+}
+
+/* The humidity and wind icons are white: darken them on the light theme. */
+.details .col img{
+    filter: invert(0.8);
+}
+.dark-theme .details .col img{
+    filter: none;
+}
+.dark-theme #searchbtn img{
+    filter: invert(1);
+}
+
+.details .col .gauge{
+    width: 34px;
+    height: 34px;
+    margin-right: 12px;
+    flex: none;
+}
+
+p{
+    font-size: 1rem;
+}
+
+.humidity, .wind, .pressure{
+    font-size: 22px;
+    font-weight: 600;
+}
+
+.forecast-title{
+    margin-top: 32px;
+    font-weight: 500;
+    text-align: left;
+}
+
+.forecast{
+    list-style: none;
+    margin-top: 12px;
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 8px;
+}
+
+.forecast li{
+    background: var(--secondary-bg-color);
+    border-radius: 14px;
+    padding: 10px 4px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.9rem;
+}
+
+.forecast img{
+    width: 36px;
+}
+
+.forecast .day{
+    font-weight: 600;
+}
+
+.credit{
+    margin-top: 24px;
+    font-size: 0.8rem;
+    color: var(--secondary-text-color);
+}
+
+.credit a{
+    color: inherit;
+}
+
+@media (max-width: 420px){
+    h1{ font-size: 3.2rem; }
+    .details{ justify-content: flex-start; }
+    .forecast{ grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 4px; }
+    .forecast li{ font-size: 0.75rem; }
+    .forecast img{ width: 28px; }
+}
